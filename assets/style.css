@@ -245,7 +245,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 /* ---------- larger screens ---------- */
 @media (min-width:640px){
   .card-grid{grid-template-columns:1fr 1fr}
-  .footer-grid{grid-template-columns:1.4fr 1fr 1fr}
+  .footer-grid{grid-template-columns:1.4fr 1fr 1fr 1fr}
   .checker-form{flex-direction:row;align-items:flex-end}
   .checker-form .grow{flex:1}
   .checker-form .btn{width:auto;white-space:nowrap}
