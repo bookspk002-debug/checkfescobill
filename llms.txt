@@ -1,0 +1,27 @@
+# FESCO Bill Online
+
+> FESCO Bill Online (checkfescobill.pk) is an independent, free guide to checking, understanding and paying FESCO (Faisalabad Electric Supply Company) electricity bills in Pakistan. It is not affiliated with FESCO, PITC or NEPRA. The official bill portal is https://bill.pitc.com.pk/fescobill — bills are checked there with a 14-digit reference number or 10-digit customer ID. Helpline: 118 (toll-free). SMS: reference number to 8118.
+
+## Key pages
+
+- [Check FESCO bill online](https://checkfescobill.pk/): open your bill directly on the official PITC portal with your reference number.
+- [FESCO bill calculator](https://checkfescobill.pk/fesco-bill-calculator/): estimate a domestic bill from units and sanctioned load.
+- [FESCO unit rate](https://checkfescobill.pk/fesco-unit-rate/): full domestic tariff under NEPRA S.R.O. 279(I)/2026.
+- [FESCO duplicate bill](https://checkfescobill.pk/fesco-duplicate-bill/): download and print a duplicate bill.
+- [How to pay your FESCO bill](https://checkfescobill.pk/fesco-bill-payment/): JazzCash, Easypaisa, bank app, ATM or branch.
+- [How to read your FESCO bill](https://checkfescobill.pk/how-to-read-fesco-bill/): every line of the bill explained.
+- [FESCO complaint](https://checkfescobill.pk/fesco-complaint/): helpline 118, CCMS portal, subdivision office.
+- [FESCO new connection](https://checkfescobill.pk/fesco-new-connection/): apply online through the ENC portal.
+- [All 29 FESCO divisions](https://checkfescobill.pk/fesco-divisions/): 6 circles, 29 divisions, 148 subdivisions, with SDO mobile and XEN office numbers.
+
+## Tariff summary (NEPRA S.R.O. 279(I)/2026, effective 12 February 2026)
+
+- Lifeline: Rs 3.95/unit (1-50 units), Rs 7.74/unit (51-100 units).
+- Protected: Rs 10.54/unit (1-100), Rs 13.01/unit (101-200).
+- Unprotected: Rs 22.44/unit (1-100) up to Rs 47.20/unit (700+).
+- Fixed charge: Rs 275-675/kW by slab. FC surcharge: Rs 3.23/unit (Rs 1.43 protected). GST 18%.
+- The Rs 35 PTV fee was removed in July 2025. NEPRA did NOT approve the proposed flat Rs 3.04/unit fuel charge on 2 December 2026; the existing monthly FCA system continues.
+
+## Coverage
+
+- 6 operation circles, 29 operation divisions, 148 operation subdivisions, about 5.8 million consumers, 8 districts: Faisalabad, Sargodha, Jhang, Toba Tek Singh, Chiniot, Khushab, Mianwali and Bhakkar.
