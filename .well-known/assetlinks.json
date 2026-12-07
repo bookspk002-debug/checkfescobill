@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.checkfescobill.app",
+      "sha256_cert_fingerprints": [
+        "50:F5:CC:7C:0F:C0:FE:04:BC:26:DC:13:76:41:BE:9B:63:64:08:13:45:AA:F4:DA:E2:7A:96:D1:38:99:00:39"
+      ]
+    }
+  }
+]
