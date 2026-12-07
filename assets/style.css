@@ -331,3 +331,5 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
   body{font-size:12pt}
   .checker{border:1px solid #999;box-shadow:none}
 }
+
+.official-source{font-size:.9rem;color:#5b6b62;margin-top:1.5rem}
