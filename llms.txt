@@ -13,6 +13,8 @@
 - [FESCO complaint](https://checkfescobill.pk/fesco-complaint/): helpline 118, CCMS portal, subdivision office.
 - [FESCO new connection](https://checkfescobill.pk/fesco-new-connection/): apply online through the ENC portal.
 - [All 29 FESCO divisions](https://checkfescobill.pk/fesco-divisions/): 6 circles, 29 divisions, 148 subdivisions, with SDO mobile and XEN office numbers.
+- [FESCO news](https://checkfescobill.pk/news/): official NEPRA and FESCO decisions that affect your bill.
+- [FESCO app](https://checkfescobill.pk/fesco-app/): the official FESCO Smart app by PITC for Android and iPhone.
 
 ## Tariff summary (NEPRA S.R.O. 279(I)/2026, effective 12 February 2026)
 
