@@ -125,8 +125,9 @@ a:hover{color:var(--green-dark)}
 .bill-band{background:var(--green);color:#fff;border-radius:6px;padding:18px 16px;text-align:center;margin-bottom:14px}
 .bill-band .band-label{font-size:1rem;font-weight:700;opacity:.95}
 .bill-band .amt{font-size:2.6rem;line-height:1.15;font-weight:900;color:var(--gold);margin:6px 0}
-.bill-band .due{font-size:1.05rem;font-weight:700;margin-top:8px}
+.bill-band .due{font-size:1.25rem;font-weight:800;margin-top:10px}
 .bill-band .due span{margin:0 10px;white-space:nowrap}
+.bill-band .due span:first-child{color:var(--gold)}
 .bill-sec{font-weight:800;color:var(--green);margin:16px 0 6px}
 .bill-table{width:100%;border-collapse:collapse;font-size:.95rem}
 .bill-table td,.bill-table th{padding:8px 8px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}

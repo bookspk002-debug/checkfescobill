@@ -198,13 +198,13 @@
           <button class="btn btn-secondary" type="button" id="sms-8118">SMS to 8118</button>
           <a class="btn btn-secondary" id="wa-share" href="https://wa.me/?text=Check%20your%20FESCO%20bill%20online%20free%20%E2%80%94%20https%3A%2F%2Fcheckfescobill.pk%2F" target="_blank" rel="noopener">Share on WhatsApp</a>
         </div>
+        <div class="bill-result" id="bill-result" aria-live="polite"></div>
         <p class="checker-note" id="sms-note" style="display:none">Copied — paste it in an SMS to 8118</p>
         <label class="save-row">
           <input type="checkbox" id="save-ref"> Save my reference number on this device only (so you do not have to type it next time)
         </label>
         <p class="checker-note" id="saved-note" style="display:none">A reference number is saved on this device. <button type="button" id="clear-ref" style="background:none;border:0;color:var(--green);text-decoration:underline;cursor:pointer;padding:0;font-size:inherit">Remove saved number</button></p>
       </div>
-      <div class="bill-result" id="bill-result" aria-live="polite"></div>
       <p class="checker-note">“View and Print” opens your bill on the official PITC portal (bill.pitc.com.pk). “View Bill Amount” shows the same bill here, fetched from PITC — your number goes to PITC only and is never stored by us.</p>
     </div>
     <ul class="trust-bar" aria-label="Why use this site">
@@ -641,7 +641,7 @@
       billBox.appendChild(h);
     }
     billBox.appendChild(el('p','To print or download the bill, tap “Open General Bill” above — your bill opens on the official PITC website in a new tab.','checker-note'));
-    billBox.scrollIntoView({behavior:'smooth',block:'nearest'});
+    billBox.scrollIntoView({behavior:'smooth',block:'start'});
   }
   function fetchBillInline(){
     if(fetching){return;}
