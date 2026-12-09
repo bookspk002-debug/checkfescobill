@@ -1,0 +1,190 @@
+// Inline bill view (shared by the homepage and the previous-bill page):
+// fetch the bill from PITC through our Cloudflare Worker and render it on
+// this page. Works on any page that has #ref-input, #view-bill, #bill-result
+// and #ref-error. The number is sent to PITC only to fetch the bill and is
+// never stored. If the Worker cannot be reached, the error always offers the
+// direct PITC fallback (a form POST to bill.pitc.com.pk, target _blank).
+(function(){
+  var BILL_API_URL='https://fesco-bill-api.bookspk002.workers.dev';
+  var input=document.getElementById('ref-input');
+  var err=document.getElementById('ref-error');
+  var billBox=document.getElementById('bill-result');
+  var viewBtn=document.getElementById('view-bill');
+  if(!input||!err||!billBox||!viewBtn){return;}
+  var fetching=false;
+  function normalize(v){return v.replace(/[\s\-]/g,'').toUpperCase();}
+  function validate(v){
+    var n=normalize(v),suffix='';
+    if(/[UR]$/.test(n)){suffix=n.slice(-1);n=n.slice(0,-1);}
+    if(/^\d{14}$/.test(n))return{ok:true,type:'Reference No.',num:n,suffix:suffix};
+    if(/^\d{13}$/.test(n)&&suffix)return{ok:true,type:'Reference No.',num:n,suffix:suffix};
+    if(/^\d{10}$/.test(n))return{ok:true,type:'Customer ID',num:n,suffix:''};
+    return{ok:false};
+  }
+  // Industrial only when this page has an industrial tab and it is active.
+  function connKind(){
+    var tabI=document.getElementById('conn-industrial');
+    if(tabI&&tabI.classList.contains('active'))return 'industrial';
+    return 'general';
+  }
+  // Direct bill open: POST the number straight to the official PITC portal.
+  function openPitc(kind,v){
+    var num=v.num+(v.suffix?v.suffix:'');
+    var param=(v.num.length===10)?'appno':'refno';
+    var url='https://bill.pitc.com.pk/fescobill/'+kind+'?'+param+'='+encodeURIComponent(num);
+    var f=document.createElement('form');
+    f.method='post';f.action=url;f.target='_blank';f.rel='noopener';
+    document.body.appendChild(f);f.submit();document.body.removeChild(f);
+  }
+  function el(tag,txt,cls){
+    var n=document.createElement(tag);
+    if(txt!=null){n.textContent=txt;}
+    if(cls){n.className=cls;}
+    return n;
+  }
+  function money(v){
+    if(v==null||v===''){return '—';}
+    var s=String(v).trim();
+    if(/^\d[\d,]*(\.\d+)?$/.test(s)){return 'Rs '+s;}
+    return s;
+  }
+  function val(v,suffix){
+    if(v==null||v===''){return '—';}
+    return String(v)+(suffix||'');
+  }
+  function billRow(tb,label,value,cls){
+    var tr=document.createElement('tr');
+    if(cls){tr.className=cls;}
+    tr.appendChild(el('td',label));
+    tr.appendChild(el('td',value));
+    tb.appendChild(tr);
+  }
+  function showBillError(msg){
+    billBox.textContent='';
+    billBox.classList.add('show');
+    var d=el('div',null,'bill-error');
+    d.appendChild(el('p',msg));
+    var p=el('p','Your bill is still available on the official PITC portal:');
+    d.appendChild(p);
+    var b=el('button','Open on PITC portal →','btn');
+    b.type='button';
+    b.addEventListener('click',function(){openPitc(connKind(),validate(input.value));});
+    d.appendChild(b);
+    billBox.appendChild(d);
+  }
+  function renderBill(b){
+    billBox.textContent='';
+    billBox.classList.add('show');
+    var band=el('div',null,'bill-band');
+    band.appendChild(el('div','Payable within due date','band-label'));
+    band.appendChild(el('div',money(b.payable_within_due_date),'amt'));
+    var due=el('div',null,'due');
+    due.appendChild(el('span','Due date: '+val(b.due_date)));
+    if(b.bill_month){due.appendChild(el('span','Bill month: '+b.bill_month));}
+    band.appendChild(due);
+    billBox.appendChild(band);
+    var t=el('table',null,'bill-table');
+    var tb=el('tbody');
+    t.appendChild(tb);
+    billRow(tb,'Reference No.',val(b.reference_no));
+    billRow(tb,'Consumer',val(b.name_address));
+    billRow(tb,'Consumer ID',val(b.consumer_id));
+    billRow(tb,'Sub Division',val(b.division));
+    billRow(tb,'Feeder',val(b.feeder));
+    var tar=val(b.tariff);
+    if(b.tariff_category){tar+=' — '+b.tariff_category;}
+    billRow(tb,'Tariff',tar);
+    billRow(tb,'Category',val(b.category));
+    billRow(tb,'Sanctioned Load',val(b.sanctioned_load_kw,' kW'));
+    billRow(tb,'Meter No.',val(b.meter_no));
+    billRow(tb,'Previous Reading',val(b.previous_reading));
+    billRow(tb,'Present Reading',val(b.present_reading));
+    billRow(tb,'Units Consumed',val(b.units),'hl');
+    billRow(tb,'Reading Date',val(b.reading_date));
+    billRow(tb,'Issue Date',val(b.issue_date));
+    billBox.appendChild(t);
+    billBox.appendChild(el('div','Charges Breakdown','bill-sec'));
+    var c=el('table',null,'bill-table');
+    var cb=el('tbody');
+    c.appendChild(cb);
+    billRow(cb,'Electricity Charges',money(b.total_electricity_charges));
+    billRow(cb,'Subsidies',money(b.subsidies));
+    billRow(cb,'Net Electricity Charges',money(b.net_electricity_charges));
+    billRow(cb,'Taxes',money(b.taxes));
+    billRow(cb,'Current Bill',money(b.current_bill));
+    billRow(cb,'Arrears',money(b.arrears));
+    billRow(cb,'W.E. Credit',money(b.we_credit));
+    billRow(cb,'Total FPA',money(b.total_fpa));
+    var gt=document.createElement('tr');gt.className='total';
+    gt.appendChild(el('td','Grand Total'));gt.appendChild(el('td',money(b.grand_total)));
+    cb.appendChild(gt);
+    billRow(cb,'Payable After Due Date',money(b.payable_after));
+    billBox.appendChild(c);
+    if(b.amount_paid!=null){
+      billBox.appendChild(el('p','Already paid: '+money(b.amount_paid)+' on '+val(b.payment_date),'checker-note'));
+    }
+    if(b.bill_history&&b.bill_history.length){
+      billBox.appendChild(el('div','Bill History (last 12 months)','bill-sec'));
+      var h=el('table',null,'bill-table');
+      var head=document.createElement('tr');
+      head.className='hist-head';
+      head.appendChild(el('th','Month'));head.appendChild(el('th','Units','num'));
+      head.appendChild(el('th','Bill (Rs)','num'));head.appendChild(el('th','Paid (Rs)','num'));
+      h.appendChild(head);
+      b.bill_history.forEach(function(r){
+        var tr=document.createElement('tr');
+        var mon=r.month||'—';
+        if(r.status){mon+=' ('+r.status+')';}
+        tr.appendChild(el('td',mon));
+        tr.appendChild(el('td',val(r.units),'num'));
+        tr.appendChild(el('td',val(r.bill_rs),'num'));
+        tr.appendChild(el('td',val(r.payment_rs),'num'));
+        h.appendChild(tr);
+      });
+      billBox.appendChild(h);
+    }
+    billBox.appendChild(el('p','To print or download the bill, tap “Open General Bill” above — your bill opens on the official PITC website in a new tab.','checker-note'));
+    billBox.scrollIntoView({behavior:'smooth',block:'start'});
+  }
+  function fetchBillInline(){
+    if(fetching){return;}
+    var v=validate(input.value);
+    if(!v.ok){
+      err.textContent='That does not look right. Enter the 14-digit Reference Number from the top-left of your bill (or the 10-digit Customer ID). You can include the U or R shown on your bill.';
+      err.classList.add('show');
+      input.focus();
+      return;
+    }
+    if(BILL_API_URL.indexOf('YOUR-SUBDOMAIN')!==-1){
+      showBillError('Inline bill view is being set up. Please use “Open General Bill” for now — your bill opens directly on the official PITC portal.');
+      return;
+    }
+    fetching=true;
+    viewBtn.disabled=true;
+    viewBtn.textContent='Fetching…';
+    err.classList.remove('show');
+    billBox.textContent='';
+    billBox.classList.add('show');
+    billBox.appendChild(el('p','Fetching your bill from PITC — please wait… (PITC can take up to 30 seconds)','bill-loading'));
+    var ctrl=new AbortController();
+    var timer=setTimeout(function(){ctrl.abort();},30000);
+    fetch(BILL_API_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({number:v.num+(v.suffix?v.suffix:''),mode:(v.num.length===10?'customer-id':connKind())}),
+      signal:ctrl.signal
+    }).then(function(r){return r.json();}).then(function(data){
+      clearTimeout(timer);
+      if(data&&data.ok&&data.bill){renderBill(data.bill);}
+      else{showBillError((data&&data.error)||'Bill not found. Please check the number and try again.');}
+    }).catch(function(){
+      clearTimeout(timer);
+      showBillError('PITC se bill nahi mil saka. Please try again in a few minutes, or open it on the official PITC portal.');
+    }).finally(function(){
+      fetching=false;
+      viewBtn.disabled=false;
+      viewBtn.textContent='View Bill';
+    });
+  }
+  viewBtn.addEventListener('click',fetchBillInline);
+})();
