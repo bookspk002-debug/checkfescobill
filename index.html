@@ -549,8 +549,9 @@
     if(v==null||v===''){return '—';}
     return String(v)+(suffix||'');
   }
-  function billRow(tb,label,value){
+  function billRow(tb,label,value,cls){
     var tr=document.createElement('tr');
+    if(cls){tr.className=cls;}
     tr.appendChild(el('td',label));
     tr.appendChild(el('td',value));
     tb.appendChild(tr);
@@ -572,11 +573,12 @@
     billBox.textContent='';
     billBox.classList.add('show');
     var band=el('div',null,'bill-band');
-    band.appendChild(el('div','Payable within due date'));
+    band.appendChild(el('div','Payable within due date','band-label'));
     band.appendChild(el('div',money(b.payable_within_due_date),'amt'));
-    var due='Due date: '+val(b.due_date);
-    if(b.bill_month){due+='  •  Bill month: '+b.bill_month;}
-    band.appendChild(el('div',due));
+    var due=el('div',null,'due');
+    due.appendChild(el('span','Due date: '+val(b.due_date)));
+    if(b.bill_month){due.appendChild(el('span','Bill month: '+b.bill_month));}
+    band.appendChild(due);
     billBox.appendChild(band);
     var t=el('table',null,'bill-table');
     var tb=el('tbody');
@@ -594,7 +596,7 @@
     billRow(tb,'Meter No.',val(b.meter_no));
     billRow(tb,'Previous Reading',val(b.previous_reading));
     billRow(tb,'Present Reading',val(b.present_reading));
-    billRow(tb,'Units Consumed',val(b.units));
+    billRow(tb,'Units Consumed',val(b.units),'hl');
     billRow(tb,'Reading Date',val(b.reading_date));
     billRow(tb,'Issue Date',val(b.issue_date));
     billBox.appendChild(t);
@@ -622,17 +624,18 @@
       billBox.appendChild(el('div','Bill History (last 12 months)','bill-sec'));
       var h=el('table',null,'bill-table');
       var head=document.createElement('tr');
-      head.appendChild(el('th','Month'));head.appendChild(el('th','Units'));
-      head.appendChild(el('th','Bill (Rs)'));head.appendChild(el('th','Paid (Rs)'));
+      head.className='hist-head';
+      head.appendChild(el('th','Month'));head.appendChild(el('th','Units','num'));
+      head.appendChild(el('th','Bill (Rs)','num'));head.appendChild(el('th','Paid (Rs)','num'));
       h.appendChild(head);
       b.bill_history.forEach(function(r){
         var tr=document.createElement('tr');
         var mon=r.month||'—';
         if(r.status){mon+=' ('+r.status+')';}
         tr.appendChild(el('td',mon));
-        tr.appendChild(el('td',val(r.units)));
-        tr.appendChild(el('td',val(r.bill_rs)));
-        tr.appendChild(el('td',val(r.payment_rs)));
+        tr.appendChild(el('td',val(r.units),'num'));
+        tr.appendChild(el('td',val(r.bill_rs),'num'));
+        tr.appendChild(el('td',val(r.payment_rs),'num'));
         h.appendChild(tr);
       });
       billBox.appendChild(h);

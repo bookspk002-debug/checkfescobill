@@ -122,12 +122,19 @@ a:hover{color:var(--green-dark)}
 /* ---------- inline bill result (View Bill Amount) ---------- */
 .bill-result{display:none;margin-top:16px;border-top:1px solid var(--border);padding-top:16px;text-align:left}
 .bill-result.show{display:block}
-.bill-band{background:var(--green);color:#fff;border-radius:6px;padding:14px 16px;text-align:center;margin-bottom:14px}
-.bill-band .amt{font-size:1.6rem;font-weight:800;color:var(--gold);margin:4px 0}
+.bill-band{background:var(--green);color:#fff;border-radius:6px;padding:18px 16px;text-align:center;margin-bottom:14px}
+.bill-band .band-label{font-size:1rem;font-weight:700;opacity:.95}
+.bill-band .amt{font-size:2.6rem;line-height:1.15;font-weight:900;color:var(--gold);margin:6px 0}
+.bill-band .due{font-size:1.05rem;font-weight:700;margin-top:8px}
+.bill-band .due span{margin:0 10px;white-space:nowrap}
 .bill-sec{font-weight:800;color:var(--green);margin:16px 0 6px}
-.bill-table{width:100%;border-collapse:collapse;font-size:.93rem}
-.bill-table td,.bill-table th{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}
+.bill-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.bill-table td,.bill-table th{padding:8px 8px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}
 .bill-table td:first-child{font-weight:700;width:42%}
+.bill-table td:last-child{font-weight:600}
+.bill-table tr.hl td{background:var(--gold-bg);font-weight:800}
+.bill-table tr.hist-head th{background:var(--green);color:#fff;font-weight:800}
+.bill-table td.num,.bill-table th.num{text-align:right;font-variant-numeric:tabular-nums}
 .bill-table tr.total td{font-weight:800;background:var(--green-light)}
 .bill-loading{color:var(--muted)}
 .bill-error{color:#8a1f1f;background:#fdecea;border:1px solid #f5c6c6;border-radius:6px;padding:12px}
