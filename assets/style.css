@@ -119,6 +119,20 @@ a:hover{color:var(--green-dark)}
 .save-row{display:flex;align-items:flex-start;gap:8px;margin-top:12px;font-size:.92rem;color:var(--muted)}
 .save-row input{margin-top:4px}
 
+/* ---------- inline bill result (View Bill Amount) ---------- */
+.bill-result{display:none;margin-top:16px;border-top:1px solid var(--border);padding-top:16px;text-align:left}
+.bill-result.show{display:block}
+.bill-band{background:var(--green);color:#fff;border-radius:6px;padding:14px 16px;text-align:center;margin-bottom:14px}
+.bill-band .amt{font-size:1.6rem;font-weight:800;color:var(--gold);margin:4px 0}
+.bill-sec{font-weight:800;color:var(--green);margin:16px 0 6px}
+.bill-table{width:100%;border-collapse:collapse;font-size:.93rem}
+.bill-table td,.bill-table th{padding:7px 8px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}
+.bill-table td:first-child{font-weight:700;width:42%}
+.bill-table tr.total td{font-weight:800;background:var(--green-light)}
+.bill-loading{color:var(--muted)}
+.bill-error{color:#8a1f1f;background:#fdecea;border:1px solid #f5c6c6;border-radius:6px;padding:12px}
+.bill-error p{margin:0 0 10px}
+
 /* ---------- content ---------- */
 main{padding-bottom:40px}
 h1{font-size:1.65rem;line-height:1.3;color:var(--green);margin:26px 0 10px}
