@@ -11,6 +11,12 @@
   var billBox=document.getElementById('bill-result');
   var viewBtn=document.getElementById('view-bill');
   if(!input||!err||!billBox||!viewBtn){return;}
+  // History-only mode: a page (e.g. the previous-bill page) sets
+  // data-history-only="true" on its #checker element, and View Bill then
+  // shows only the 12-month bill history, not the current bill.
+  var historyOnly=false;
+  var checkerEl=document.getElementById('checker');
+  if(checkerEl&&checkerEl.getAttribute('data-history-only')==='true'){historyOnly=true;}
   var fetching=false;
   function normalize(v){return v.replace(/[\s\-]/g,'').toUpperCase();}
   function validate(v){
@@ -72,9 +78,40 @@
     d.appendChild(b);
     billBox.appendChild(d);
   }
+  function renderHistory(b){
+    if(!b.bill_history||!b.bill_history.length){return false;}
+    billBox.appendChild(el('div','Bill History (last 12 months)','bill-sec'));
+    var h=el('table',null,'bill-table');
+    var head=document.createElement('tr');
+    head.className='hist-head';
+    head.appendChild(el('th','Month'));head.appendChild(el('th','Units','num'));
+    head.appendChild(el('th','Bill (Rs)','num'));head.appendChild(el('th','Paid (Rs)','num'));
+    h.appendChild(head);
+    b.bill_history.forEach(function(r){
+      var tr=document.createElement('tr');
+      var mon=r.month||'—';
+      if(r.status){mon+=' ('+r.status+')';}
+      tr.appendChild(el('td',mon));
+      tr.appendChild(el('td',val(r.units),'num'));
+      tr.appendChild(el('td',val(r.bill_rs),'num'));
+      tr.appendChild(el('td',val(r.payment_rs),'num'));
+      h.appendChild(tr);
+    });
+    billBox.appendChild(h);
+    return true;
+  }
   function renderBill(b){
     billBox.textContent='';
     billBox.classList.add('show');
+    if(historyOnly){
+      if(renderHistory(b)){
+        billBox.appendChild(el('p','Each month in the history is a full bill — open any month on the official PITC portal to view or print it.','checker-note'));
+      }else{
+        billBox.appendChild(el('p','No previous bills found for this number. Please check the number and try again.','bill-error'));
+      }
+      billBox.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
     var band=el('div',null,'bill-band');
     band.appendChild(el('div','Payable within due date','band-label'));
     band.appendChild(el('div',money(b.payable_within_due_date),'amt'));
@@ -123,26 +160,7 @@
     if(b.amount_paid!=null){
       billBox.appendChild(el('p','Already paid: '+money(b.amount_paid)+' on '+val(b.payment_date),'checker-note'));
     }
-    if(b.bill_history&&b.bill_history.length){
-      billBox.appendChild(el('div','Bill History (last 12 months)','bill-sec'));
-      var h=el('table',null,'bill-table');
-      var head=document.createElement('tr');
-      head.className='hist-head';
-      head.appendChild(el('th','Month'));head.appendChild(el('th','Units','num'));
-      head.appendChild(el('th','Bill (Rs)','num'));head.appendChild(el('th','Paid (Rs)','num'));
-      h.appendChild(head);
-      b.bill_history.forEach(function(r){
-        var tr=document.createElement('tr');
-        var mon=r.month||'—';
-        if(r.status){mon+=' ('+r.status+')';}
-        tr.appendChild(el('td',mon));
-        tr.appendChild(el('td',val(r.units),'num'));
-        tr.appendChild(el('td',val(r.bill_rs),'num'));
-        tr.appendChild(el('td',val(r.payment_rs),'num'));
-        h.appendChild(tr);
-      });
-      billBox.appendChild(h);
-    }
+    renderHistory(b);
     billBox.appendChild(el('p','To print or download the bill, tap “Open General Bill” above — your bill opens on the official PITC website in a new tab.','checker-note'));
     billBox.scrollIntoView({behavior:'smooth',block:'start'});
   }
