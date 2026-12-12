@@ -110,6 +110,51 @@
     band.appendChild(due);
     billBox.appendChild(band);
   }
+  // "Pay this bill" helper: payment itself happens in the user's JazzCash,
+  // Easypaisa or bank app — never on this site (we are not a licensed
+  // payment aggregator). We only show the amount/due date, offer a copy
+  // button for the reference number the user typed, and link to the
+  // official JazzCash app listing / Easypaisa bill-payments page.
+  // The number stays on this page: no storage, no extra network calls.
+  function renderPaySection(b){
+    var v=validate(input.value);
+    var num=v.ok?v.num+(v.suffix?v.suffix:''):'';
+    billBox.appendChild(el('div','Pay this bill','bill-sec'));
+    billBox.appendChild(el('p','Payable: '+money(b.payable_within_due_date)+'  •  Due date: '+val(b.due_date),'pay-line'));
+    var row=el('div',null,'pay-ref');
+    row.appendChild(el('span',num,'pay-ref-num'));
+    var copyBtn=el('button','Copy','btn btn-secondary pay-copy');
+    copyBtn.type='button';
+    copyBtn.addEventListener('click',function(){
+      function done(){copyBtn.textContent='Copied!';setTimeout(function(){copyBtn.textContent='Copy';},2000);}
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(num).then(done,function(){fallback();});}
+      else{fallback();}
+      function fallback(){
+        var ta=document.createElement('textarea');ta.value=num;document.body.appendChild(ta);ta.select();
+        try{document.execCommand('copy');}catch(e){}
+        document.body.removeChild(ta);done();
+      }
+    });
+    row.appendChild(copyBtn);
+    billBox.appendChild(row);
+    var actions=el('div',null,'result-actions pay-actions');
+    var jc=el('a','Pay with JazzCash','btn');
+    jc.href='https://play.google.com/store/apps/details?id=com.techlogix.mobilinkcustomer';
+    jc.target='_blank';jc.rel='noopener';
+    var ep=el('a','Pay with Easypaisa','btn');
+    ep.href='https://easypaisa.com.pk/bill-payments/';
+    ep.target='_blank';ep.rel='noopener';
+    actions.appendChild(jc);
+    actions.appendChild(ep);
+    billBox.appendChild(actions);
+    billBox.appendChild(el('p','1) Copy your reference number above. 2) Open the JazzCash or Easypaisa app. 3) Tap Bill Payment → Electricity → FESCO, paste the number, confirm the amount and pay.','checker-note'));
+    var disc=el('p',null,'checker-note');
+    disc.appendChild(document.createTextNode('Payment is made in your JazzCash, Easypaisa or bank app — never on this website. We never ask for your card, PIN or password. '));
+    var guide=el('a','Full payment guide →');
+    guide.href='https://checkfescobill.pk/fesco-bill-payment/';
+    disc.appendChild(guide);
+    billBox.appendChild(disc);
+  }
   function renderBill(b){
     billBox.textContent='';
     billBox.classList.add('show');
@@ -127,6 +172,7 @@
         pb.addEventListener('click',function(){openPitc(connKind(),validate(input.value));});
         billBox.appendChild(pb);
       }
+      renderPaySection(b);
       billBox.scrollIntoView({behavior:'smooth',block:'start'});
       return;
     }
@@ -172,6 +218,7 @@
       billBox.appendChild(el('p','Already paid: '+money(b.amount_paid)+' on '+val(b.payment_date),'checker-note'));
     }
     renderHistory(b);
+    renderPaySection(b);
     billBox.appendChild(el('p','To print or download the bill, tap “Open General Bill” above — your bill opens on the official PITC website in a new tab.','checker-note'));
     billBox.scrollIntoView({behavior:'smooth',block:'start'});
   }

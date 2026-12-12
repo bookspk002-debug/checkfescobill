@@ -129,6 +129,11 @@ a:hover{color:var(--green-dark)}
 .bill-band .due span{margin:0 10px;white-space:nowrap}
 .bill-band .due span:first-child{color:var(--gold)}
 .bill-sec{font-weight:800;color:var(--green);margin:16px 0 6px}
+.pay-line{font-weight:700;margin:4px 0 8px}
+.pay-ref{display:flex;gap:10px;align-items:stretch;margin:8px 0}
+.pay-ref-num{flex:1;display:flex;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:1.1rem;font-weight:700;letter-spacing:.08em;background:var(--soft);border:1px solid var(--border);border-radius:6px;padding:10px 12px;word-break:break-all}
+.pay-ref .pay-copy{padding:10px 18px}
+.pay-actions .btn{flex:1 1 150px}
 .bill-table{width:100%;border-collapse:collapse;font-size:.95rem}
 .bill-table td,.bill-table th{padding:8px 8px;border-bottom:1px solid var(--border);vertical-align:top;text-align:left}
 .bill-table td:first-child{font-weight:700;width:42%}
