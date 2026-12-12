@@ -100,18 +100,7 @@
     billBox.appendChild(h);
     return true;
   }
-  function renderBill(b){
-    billBox.textContent='';
-    billBox.classList.add('show');
-    if(historyOnly){
-      if(renderHistory(b)){
-        billBox.appendChild(el('p','Each month in the history is a full bill — open any month on the official PITC portal to view or print it.','checker-note'));
-      }else{
-        billBox.appendChild(el('p','No previous bills found for this number. Please check the number and try again.','bill-error'));
-      }
-      billBox.scrollIntoView({behavior:'smooth',block:'start'});
-      return;
-    }
+  function renderBand(b){
     var band=el('div',null,'bill-band');
     band.appendChild(el('div','Payable within due date','band-label'));
     band.appendChild(el('div',money(b.payable_within_due_date),'amt'));
@@ -120,6 +109,28 @@
     if(b.bill_month){due.appendChild(el('span','Bill month: '+b.bill_month));}
     band.appendChild(due);
     billBox.appendChild(band);
+  }
+  function renderBill(b){
+    billBox.textContent='';
+    billBox.classList.add('show');
+    if(historyOnly){
+      if(renderHistory(b)){
+        billBox.appendChild(el('p','Each month in the history is a full bill — open any month on the official PITC portal to view or print it.','checker-note'));
+      }else{
+        // Bill found but history unreadable: show the current bill summary
+        // plus a PITC route to the history — never a dead end.
+        renderBand(b);
+        if(b.units){billBox.appendChild(el('p','Units Consumed: '+val(b.units),'checker-note'));}
+        billBox.appendChild(el('p','Your current bill was found, but the 12-month history could not be read on this page. Open your bill on the official PITC portal to see the full bill history.','checker-note'));
+        var pb=el('button','Open on PITC portal →','btn');
+        pb.type='button';
+        pb.addEventListener('click',function(){openPitc(connKind(),validate(input.value));});
+        billBox.appendChild(pb);
+      }
+      billBox.scrollIntoView({behavior:'smooth',block:'start'});
+      return;
+    }
+    renderBand(b);
     var t=el('table',null,'bill-table');
     var tb=el('tbody');
     t.appendChild(tb);
