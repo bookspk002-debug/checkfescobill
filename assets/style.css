@@ -341,9 +341,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 
 /* ---------- mobile sticky bar (homepage only) ---------- */
 .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#fff;border-top:2px solid var(--green);box-shadow:0 -4px 16px rgba(15,59,46,.15);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:10px}
-.mobile-bar a{flex:1;text-align:center;text-decoration:none;font-weight:800;padding:11px 8px;border-radius:6px}
+.mobile-bar a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:11px 4px;border-radius:6px}
 .mobile-bar a:first-child{background:var(--green);color:#fff}
-.mobile-bar a:last-child{background:var(--green-light);color:var(--green)}
+.mobile-bar a:not(:first-child){background:var(--green-light);color:var(--green)}
 @media (min-width:640px){.mobile-bar{display:none}}
 @media (max-width:639px){body{padding-bottom:64px}}
 
