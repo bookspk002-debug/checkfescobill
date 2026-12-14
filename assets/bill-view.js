@@ -274,21 +274,26 @@
     err.classList.remove('show');
     billBox.textContent='';
     billBox.classList.add('show');
-    billBox.appendChild(el('p','Fetching your bill from PITC — please wait… (PITC can take up to 30 seconds)','bill-loading'));
+    var loadMsg=el('p','Fetching your bill from PITC — please wait… PITC portal kabhi slow hota hai, 1 minute tak lag sakta hai.','bill-loading');
+    billBox.appendChild(loadMsg);
+    // PITC can be very slow (15-50s+ observed 14 Dec 2026) and the Worker
+    // retries once on PITC 5xx/timeout within its own 60s deadline, so the
+    // browser must wait longer than that — 30s aborted good fetches.
+    var slowTimer=setTimeout(function(){loadMsg.textContent='Abhi bhi koshish jaari hai — PITC slow hai, page band na karein…';},20000);
     var ctrl=new AbortController();
-    var timer=setTimeout(function(){ctrl.abort();},30000);
+    var timer=setTimeout(function(){ctrl.abort();},75000);
     fetch(BILL_API_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({number:v.num+(v.suffix?v.suffix:''),mode:(v.num.length===10?'customer-id':connKind())}),
       signal:ctrl.signal
     }).then(function(r){return r.json();}).then(function(data){
-      clearTimeout(timer);
+      clearTimeout(timer);clearTimeout(slowTimer);
       if(data&&data.ok&&data.bill){renderBill(data.bill);}
       else{showBillError((data&&data.error)||'Bill not found. Please check the number and try again.');}
     }).catch(function(){
-      clearTimeout(timer);
-      showBillError('PITC se bill nahi mil saka. Please try again in a few minutes, or open it on the official PITC portal.');
+      clearTimeout(timer);clearTimeout(slowTimer);
+      showBillError('PITC se bill nahi mil saka — PITC portal is waqt slow hai. Dobara View Bill dabayein, ya official PITC portal par kholein.');
     }).finally(function(){
       fetching=false;
       viewBtn.disabled=false;
