@@ -16,6 +16,16 @@
 - [FESCO news](https://checkfescobill.pk/news/): official NEPRA and FESCO decisions that affect your bill.
 - [FESCO app](https://checkfescobill.pk/fesco-app/): the official FESCO Smart app by PITC for Android and iPhone.
 
+- [FESCO bill check in Urdu](https://checkfescobill.pk/fesco-bill-check-urdu/): full Urdu guide with on-page bill checker.
+- [FESCO bill check by CNIC](https://checkfescobill.pk/fesco-bill-check-by-cnic/): honest answer — CNIC does not work; use reference number.
+- [FESCO cross-subsidy programme](https://checkfescobill.pk/fesco-cross-subsidy/): official css.pitc.com.pk eligibility check explained.
+- [FESCO tax certificate](https://checkfescobill.pk/fesco-tax-certificate/): advance tax on electricity bills and FBR return adjustment.
+- [FESCO FAQ](https://checkfescobill.pk/faq/): answers to common FESCO bill questions.
+- [FESCO peak hours](https://checkfescobill.pk/fesco-peak-hours/): time-of-use peak/off-peak rates explained.
+- [FESCO bill not received](https://checkfescobill.pk/fesco-bill-not-received/): check online instead of waiting for paper bill.
+- [FESCO helpline](https://checkfescobill.pk/fesco-helpline/): 118, UAN 0800-66554, SMS 8118 and office contacts.
+- [FESCO units estimator](https://checkfescobill.pk/fesco-units-estimator/): estimate monthly units from appliances.
+
 ## Tariff summary (NEPRA S.R.O. 279(I)/2026, effective 12 February 2026)
 
 - Lifeline: Rs 3.95/unit (1-50 units), Rs 7.74/unit (51-100 units).
