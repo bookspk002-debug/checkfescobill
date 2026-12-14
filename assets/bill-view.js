@@ -150,9 +150,16 @@
       qrWrap.appendChild(qrCanvas);
       qrWrap.appendChild(el('p','Scan with your bank, JazzCash or Easypaisa app to pay — always confirm the amount and reference number in your app before paying.','checker-note'));
       billBox.appendChild(qrWrap);
-      import('https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm').then(function(m){
-        return m.default.toCanvas(qrCanvas,b.qr_payload,{errorCorrectionLevel:'M',width:200,margin:2,color:{dark:'#000000',light:'#ffffff'}});
-      }).catch(function(){qrWrap.remove();});
+      var drawQr=function(m){
+        var lib=m.default||m;
+        return lib.toCanvas(qrCanvas,b.qr_payload,{errorCorrectionLevel:'M',width:200,margin:2,color:{dark:'#000000',light:'#ffffff'}});
+      };
+      import('https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm').then(drawQr)
+      .catch(function(){return import('https://cdn.skypack.dev/qrcode@1.5.3').then(drawQr);})
+      .catch(function(){
+        qrCanvas.remove();
+        qrWrap.insertBefore(el('p','QR code load nahi ho saka — neechay diya gaya reference number copy karke JazzCash, Easypaisa ya bank app se pay karein.','checker-note'),qrWrap.firstChild);
+      });
     }
     var row=el('div',null,'pay-ref');
     row.appendChild(el('span',num,'pay-ref-num'));
