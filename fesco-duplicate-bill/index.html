@@ -154,6 +154,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="top-strip">Faisalabad Electric Supply Company &mdash; Online Bill Check &bull; Helpline 118 &bull; SMS 8118</div>
 <header class="site-header">
   <div class="header-inner">
@@ -169,16 +170,32 @@
       <a href="../fesco-duplicate-bill/" class="active">Duplicate Bill</a>
       <a href="../fesco-previous-bill/">Previous Bill</a>
       <a href="../fesco-complaint/">Complaint</a>
+      <a href="../fesco-bill-check-urdu/" lang="ur">اردو</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="container">
     <p class="breadcrumb"><a href="../">Home</a> › FESCO Duplicate Bill Download</p>
     <h1>FESCO Duplicate Bill Download — December 2026</h1>
     <p class="lede">Lost your paper bill, or it never arrived? You can get your FESCO duplicate bill online in a few minutes and print it at home. It is the same bill, with the same amount and due date — and it is valid for payment everywhere the original is accepted.</p>
     <p class="updated">Updated: December 2026</p>
+
+    <div class="checker" id="checker">
+      <h2>See your bill here first</h2>
+      <p>Type your 14-digit reference number (or 10-digit customer ID) and tap “View Bill” — your full bill appears right here, so you can check the amount and due date before printing a duplicate.</p>
+      <form class="checker-form" id="checker-form" novalidate onsubmit="return false;">
+        <div class="grow">
+          <label for="ref-input">14-digit Reference No. or 10-digit Customer ID</label>
+          <input type="text" id="ref-input" name="reference" inputmode="numeric" autocomplete="off" placeholder="e.g. 01 12345 6789012 3" maxlength="20" aria-describedby="ref-error">
+        </div>
+        <button class="btn btn-secondary" type="button" id="view-bill">View Bill</button>
+      </form>
+      <p class="field-error" id="ref-error" role="alert"></p>
+      <div class="bill-result" id="bill-result" aria-live="polite"></div>
+      <p class="checker-note">Your number is sent to the official PITC portal only to fetch your bill. It is never stored by us.</p>
+    </div>
 
     <h2>What is a FESCO duplicate bill?</h2>
     <p>A duplicate bill is simply a fresh copy of your current electricity bill, printed from the official billing system. It is not a different bill and does not change anything you owe: it shows the same 14-digit reference number, units, amount payable and due date as the paper bill delivered to your home.</p>
@@ -291,5 +308,6 @@
     </div>
   </div>
 </footer>
+<script src="../assets/bill-view.js"></script>
 </body>
 </html>

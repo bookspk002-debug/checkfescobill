@@ -18,6 +18,22 @@
   var checkerEl=document.getElementById('checker');
   if(checkerEl&&checkerEl.getAttribute('data-history-only')==='true'){historyOnly=true;}
   var fetching=false;
+  // Digit counter (UX only): live count under the input so users can see
+  // when they have typed a full 14-digit reference or 10-digit customer ID.
+  (function(){
+    var c=document.createElement('span');
+    c.className='digit-count';c.setAttribute('aria-hidden','true');
+    input.parentNode.appendChild(c);
+    function upd(){
+      var n=normalize(input.value).replace(/[UR]$/,'');
+      var d=(n.match(/\d/g)||[]).length;
+      if(!d){c.textContent='';c.className='digit-count';return;}
+      var target=(d<=10)?10:14;
+      c.textContent=d+' / '+target+' digits'+((d===10||d===14)?' \u2713':'');
+      c.className='digit-count'+((d===10||d===14)?' ok':'');
+    }
+    input.addEventListener('input',upd);upd();
+  })();
   function normalize(v){return v.replace(/[\s\-]/g,'').toUpperCase();}
   function validate(v){
     var n=normalize(v),suffix='';

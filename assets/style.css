@@ -360,3 +360,58 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 }
 
 .official-source{font-size:.9rem;color:#5b6b62;margin-top:1.5rem}
+
+/* ---------- design/UX fixes (14 Dec 2026 audit, within Design 2) ---------- */
+/* Contrast: #888 note text failed WCAG AA on white; muted green-grey passes. */
+.checker-note{color:#55665c;font-size:12.5px}
+.card p{color:#55665c}
+.logo-text small{color:#55665c}
+/* Keyboard focus must be visible on every interactive element. */
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
+/* Sticky header must not cover anchored sections. */
+#checker,h2[id],section[id]{scroll-margin-top:96px}
+/* Mobile bar padding only where the bar exists (homepage), not every page. */
+@media (max-width:639px){body{padding-bottom:0}body.has-mobile-bar{padding-bottom:64px}}
+/* Bigger tap targets: nav links and FAQ summaries. */
+.main-nav a{padding:10px 10px}
+.faq summary{padding:6px 0;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.faq summary::after{float:none;flex:0 0 auto}
+/* Bill tables stay readable on narrow phones. */
+@media (max-width:639px){
+  .bill-table{font-size:.88rem}
+  .bill-table td,.bill-table th{padding:7px 6px}
+  .bill-table td:first-child{width:38%}
+  table{min-width:460px}
+  .table-wrap{-webkit-overflow-scrolling:touch}
+  .hero h1{font-size:30px}
+  .bill-band .amt{font-size:2.2rem}
+}
+/* Digit counter under checker input. */
+.digit-count{display:block;margin-top:6px;font-size:.85rem;font-weight:700;color:var(--muted);min-height:1.2em}
+.digit-count.ok{color:var(--green)}
+/* Respect reduced-motion: no hover lift. */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn:hover,.card:hover{transform:none}
+  *{transition:none!important}
+}
+/* Urdu (RTL) page. */
+.urdu{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu","Traditional Arabic",serif;line-height:2.1}
+.urdu h1,.urdu h2,.urdu h3{line-height:1.9}
+.urdu ul,.urdu ol{padding-left:0;padding-right:22px}
+.urdu .checker{text-align:right}
+.urdu .checker-form input[type=text]{direction:ltr;text-align:left}
+.urdu .digit-count{direction:ltr;text-align:left}
+.urdu .bill-result{direction:ltr;text-align:left;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.65}
+.urdu .breadcrumb{direction:rtl}
+.urdu .related{direction:rtl;text-align:right}
+/* Skip link for keyboard/screen-reader users. */
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--green);color:#fff;padding:10px 16px;z-index:100;border-radius:0 0 6px 0;font-weight:700}
+.skip-link:focus{left:0;color:#fff}
+/* Units estimator widget. */
+.est-widget{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:18px;margin:18px 0}
+.est-widget .est-row{display:grid;grid-template-columns:1fr 84px 84px;gap:8px;align-items:center;margin-bottom:8px}
+.est-widget label{font-weight:600}
+.est-widget input[type=number]{width:100%;padding:9px 10px;font-size:1rem;border:1.5px solid #d9d9ce;border-radius:6px}
+.est-widget .est-head{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+@media (max-width:480px){.est-widget .est-row{grid-template-columns:1fr 70px 70px}}

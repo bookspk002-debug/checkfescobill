@@ -165,6 +165,7 @@
 </script>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to content</a>
 <div class="top-strip">Faisalabad Electric Supply Company &mdash; Online Bill Check &bull; Helpline 118 &bull; SMS 8118</div>
 <header class="site-header">
   <div class="header-inner">
@@ -179,16 +180,32 @@
       <a href="../fesco-duplicate-bill/">Duplicate Bill</a>
       <a href="../fesco-previous-bill/">Previous Bill</a>
       <a href="../fesco-complaint/">Complaint</a>
+      <a href="../fesco-bill-check-urdu/" lang="ur">اردو</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="main">
   <div class="container">
     <p class="breadcrumb"><a href="../">Home</a> › Check If FESCO Bill Is Paid or Not</p>
     <h1>Check If FESCO Bill Is Paid or Not — December 2026</h1>
     <p class="lede">To find out whether your fesco bill is paid or not, check three things: your payment receipt, the latest bill on the official PITC portal, and the amount due by SMS. This guide explains each check, how long a payment takes to show up, and what to do if your bill still looks unpaid in December 2026.</p>
     <p class="updated">Updated: December 2026</p>
+
+    <div class="checker" id="checker">
+      <h2>Check your bill status now</h2>
+      <p>Type your 14-digit reference number (or 10-digit customer ID) and tap “View Bill” — if your payment has been recorded, the bill shown here will say so, with the amount paid and payment date.</p>
+      <form class="checker-form" id="checker-form" novalidate onsubmit="return false;">
+        <div class="grow">
+          <label for="ref-input">14-digit Reference No. or 10-digit Customer ID</label>
+          <input type="text" id="ref-input" name="reference" inputmode="numeric" autocomplete="off" placeholder="e.g. 01 12345 6789012 3" maxlength="20" aria-describedby="ref-error">
+        </div>
+        <button class="btn btn-secondary" type="button" id="view-bill">View Bill</button>
+      </form>
+      <p class="field-error" id="ref-error" role="alert"></p>
+      <div class="bill-result" id="bill-result" aria-live="polite"></div>
+      <p class="checker-note">Your number is sent to the official PITC portal only to fetch your bill. It is never stored by us.</p>
+    </div>
 
     <h2>The quick answer</h2>
     <p>There is no single "PAID" button to press. You confirm payment by combining the evidence: your receipt proves you paid, and the portal shows whether FESCO has recorded it. In most cases that is enough — the bill you paid stops being the current bill, and the next bill arrives without the old amount as arrears. Work through the checks below in order, and call the helpline only if the checks disagree.</p>
@@ -318,5 +335,6 @@
     </div>
   </div>
 </footer>
+<script src="../assets/bill-view.js"></script>
 </body>
 </html>
