@@ -137,6 +137,23 @@
     var num=v.ok?v.num+(v.suffix?v.suffix:''):'';
     billBox.appendChild(el('div','Pay this bill','bill-sec'));
     billBox.appendChild(el('p','Payable: '+money(b.payable_within_due_date)+'  •  Due date: '+val(b.due_date),'pay-line'));
+    // Payment QR: b.qr_payload is PITC's own exact Raast payload, passed
+    // through verbatim by the Worker (never constructed here). Rendered with
+    // the same qrcode library PITC itself uses. If the payload is absent or
+    // the library fails to load, no QR is shown — the copy-number route
+    // below always remains.
+    if(b.qr_payload){
+      var qrWrap=el('div',null,'pay-qr');
+      var qrCanvas=document.createElement('canvas');
+      qrCanvas.setAttribute('role','img');
+      qrCanvas.setAttribute('aria-label','Payment QR code for this bill');
+      qrWrap.appendChild(qrCanvas);
+      qrWrap.appendChild(el('p','Scan with your bank, JazzCash or Easypaisa app to pay — always confirm the amount and reference number in your app before paying.','checker-note'));
+      billBox.appendChild(qrWrap);
+      import('https://cdn.jsdelivr.net/npm/qrcode@1.5.3/+esm').then(function(m){
+        return m.default.toCanvas(qrCanvas,b.qr_payload,{errorCorrectionLevel:'M',width:200,margin:2,color:{dark:'#000000',light:'#ffffff'}});
+      }).catch(function(){qrWrap.remove();});
+    }
     var row=el('div',null,'pay-ref');
     row.appendChild(el('span',num,'pay-ref-num'));
     var copyBtn=el('button','Copy','btn btn-secondary pay-copy');
