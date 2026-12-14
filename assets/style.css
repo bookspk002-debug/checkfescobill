@@ -395,9 +395,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
   .btn:hover,.card:hover{transform:none}
   *{transition:none!important}
 }
-/* Urdu (RTL) page. */
-.urdu{direction:rtl;text-align:right;font-family:"Noto Nastaliq Urdu","Traditional Arabic",serif;line-height:2.1}
-.urdu h1,.urdu h2,.urdu h3{line-height:1.9}
+/* Urdu (RTL) page. Jameel Noori Nastaleeq is used when installed on the
+   visitor's device (the full webfont is ~7-10 MB, far too heavy for mobile);
+   otherwise Noto Nastaliq Urdu is loaded as a webfont on the Urdu page. */
+@font-face{font-family:"Jameel Noori Nastaleeq";src:local("Jameel Noori Nastaleeq"),local("JameelNooriNastaleeq");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jameel Noori Nastaleeq Kasheeda";src:local("Jameel Noori Nastaleeq Kasheeda"),local("JameelNooriNastaleeqKasheeda");font-weight:400;font-style:normal;font-display:swap}
+.urdu{direction:rtl;text-align:right;font-family:"Jameel Noori Nastaleeq","Jameel Noori Nastaleeq Kasheeda","Noto Nastaliq Urdu","Traditional Arabic",serif;font-size:1.12em;line-height:2.2;letter-spacing:0}
+.urdu h1{font-size:2rem;line-height:2}
+.urdu h2{font-size:1.55rem;line-height:2}
+.urdu h3{font-size:1.3rem;line-height:2}
+.urdu .btn,.urdu .faq summary{font-family:inherit;font-weight:700}
+.urdu .checker-form label{letter-spacing:0;text-transform:none;font-size:1rem}
+.urdu .faq summary::after{float:left}
+a[lang="ur"]{font-family:"Jameel Noori Nastaleeq","Jameel Noori Nastaleeq Kasheeda","Noto Nastaliq Urdu","Traditional Arabic",serif;font-size:15px}
 .urdu ul,.urdu ol{padding-left:0;padding-right:22px}
 .urdu .checker{text-align:right}
 .urdu .checker-form input[type=text]{direction:ltr;text-align:left}
