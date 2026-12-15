@@ -2,7 +2,10 @@
    Energy rates are the notified per-unit rates. Fixed charges are per kW of
    sanctioned load per month. Unprotected, protected and lifeline consumers pay
    ONE slab rate on ALL units (slab-crossing effect). FC surcharge: Rs 3.23/unit
-   (Rs 1.43 for protected; lifeline consumers are exempt). GST 18% on subtotal. */
+   (Rs 1.43 for protected; lifeline consumers are exempt). GST 18% on subtotal.
+   Adjustment defaults (set in the page form) are for Dec 2026–Feb 2027 bills:
+   FFCA Rs 2.86/unit (S.R.O. 2353(I)/2026, replacing the monthly FCA) and
+   QTA Rs 1.1948/unit (SRO 2356(I)/2026; lifeline consumers are exempt). */
 (function () {
   'use strict';
 
@@ -97,11 +100,13 @@
 
   function finish(units, energy, fixed, fcRate, fpa, qta, slabLabel, lines, category) {
     var fpaAmt = round2(units * fpa);
-    var qtaAmt = round2(units * qta);
+    /* QTA Dec 2026–Feb 2027 does not apply to lifeline consumers. */
+    var qtaAmt = category === 'lifeline' ? 0 : round2(units * qta);
     var fcAmt = round2(units * fcRate);
     lines.push({ label: 'Fixed charge', value: round2(fixed) });
-    if (fpa !== 0) lines.push({ label: 'Fuel price adjustment (FPA ' + units + ' × Rs ' + fpa + ')', value: fpaAmt });
-    if (qta !== 0) lines.push({ label: 'Quarterly tariff adjustment (QTA ' + units + ' × Rs ' + qta + ')', value: qtaAmt });
+    if (fpa !== 0) lines.push({ label: 'Fuel charge adjustment — FFCA Dec 2026–Feb 2027 (' + units + ' × Rs ' + fpa + ')', value: fpaAmt });
+    if (qta !== 0 && category === 'lifeline') lines.push({ label: 'Quarterly tariff adjustment (QTA) — exempt for lifeline', value: 0 });
+    else if (qta !== 0) lines.push({ label: 'Quarterly tariff adjustment — QTA Dec 2026–Feb 2027 (' + units + ' × Rs ' + qta + ')', value: qtaAmt });
     lines.push({ label: 'Financing cost surcharge (' + units + ' × Rs ' + fcRate.toFixed(2) + ')', value: fcAmt });
     var subtotal = round2(energy + fixed + fpaAmt + qtaAmt + fcAmt);
     var gst = round2(subtotal * GST_RATE);
@@ -136,7 +141,7 @@
       var hint = $('category-hint');
       if (hint) {
         hint.textContent = cat === 'lifeline'
-          ? 'Lifeline applies to very low usage (up to 100 units). No fixed charge.'
+          ? 'Lifeline applies to very low usage (up to 100 units). No fixed charge, and the Dec 2026–Feb 2027 QTA does not apply.'
           : cat === 'protected'
           ? 'Protected applies if you used 200 units or less in each of the last 6 months.'
           : cat === 'unprotected'
