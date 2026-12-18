@@ -66,7 +66,7 @@
           "name": "How is a FESCO bill calculated?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Your bill is: energy charge (units × your slab rate) + fixed charge (per kW of sanctioned load) + fuel adjustment (for December 2026 to February 2027 bills this is the FFCA of Rs 2.86 per unit, replacing the monthly FCA) + quarterly tariff adjustment (QTA, Rs 1.1948 per unit for the same months, not charged to lifeline consumers) + financing cost surcharge (Rs 3.23 per unit, Rs 1.43 for protected consumers). GST at 18% is charged on that subtotal. Unprotected consumers pay one slab rate on all units, so crossing into a higher slab raises the rate on the whole bill."
+            "text": "Your bill is: energy charge (units × your slab rate) + fixed charge (per kW of sanctioned load) + fuel adjustment (for December 2026 to February 2027 bills this is the FFCA of Rs 2.86 per unit, replacing the monthly FCA; not charged to lifeline consumers) + quarterly tariff adjustment (QTA, Rs 1.1948 per unit for the same months, also not charged to lifeline consumers) + financing cost surcharge (Rs 3.23 per unit, Rs 1.43 for protected consumers). GST at 18% is charged on that subtotal. Unprotected consumers pay one slab rate on all units, so crossing into a higher slab raises the rate on the whole bill."
           }
         },
         {
@@ -98,7 +98,7 @@
           "name": "What is FFCA / FPA on a FESCO bill?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "FPA/FCA is the fuel adjustment — normally a per-unit charge that changes every month with fuel costs (for example, +Rs 1.1086 per unit for August 2026 consumption). For December 2026, January 2027 and February 2027 bills, NEPRA has replaced it with a fixed forward fuel charge adjustment (FFCA) of Rs 2.86 per unit, notified on 8 December 2026 (S.R.O. 2353(I)/2026), plus a QTA of Rs 1.1948 per unit (lifeline consumers exempt). The calculator defaults to those December–February rates; both fields stay editable."
+            "text": "FPA/FCA is the fuel adjustment — normally a per-unit charge that changes every month with fuel costs (for example, +Rs 1.1086 per unit for August 2026 consumption). For December 2026, January 2027 and February 2027 bills, NEPRA has replaced it with a fixed forward fuel charge adjustment (FFCA) of Rs 2.86 per unit, notified on 8 December 2026 (S.R.O. 2353(I)/2026), plus a QTA of Rs 1.1948 per unit (lifeline consumers are exempt from both). The calculator defaults to those December–February rates; both fields stay editable."
           }
         },
         {
@@ -165,7 +165,7 @@
     <p class="updated">Updated 15 December 2026 — base rates verified against NEPRA S.R.O. 279(I)/2026; FFCA/QTA defaults per NEPRA decisions notified 8–9 December 2026.</p>
 
     <div class="warning">
-      <p><strong>Update &mdash; FFCA Rs 2.86/unit + QTA Rs 1.1948/unit approved for December 2026&ndash;February 2027.</strong> NEPRA did not approve the original flat Rs 3.04 proposal at its 2 December hearing, but on 8 December 2026 it notified a forward fuel charge adjustment (FFCA) of Rs 2.86 per unit (S.R.O. 2353(I)/2026), charged as a separate line on December, January and February bills on each billing month&rsquo;s units, replacing the monthly fuel adjustment for those three months. A quarterly tariff adjustment (QTA) of Rs 1.1948 per unit (SRO 2356(I)/2026, dated 9 December 2026) applies over the same period &mdash; lifeline, prepaid and incremental-package consumers are exempt from the QTA. Together they add about Rs 4.06 per unit before GST. <strong>The calculator now defaults to FFCA Rs 2.86 and QTA Rs 1.1948</strong> (the QTA is automatically left out for lifeline); both fields stay editable if your bill shows different figures. The base tariff (S.R.O. 279(I)/2026) is unchanged.</p>
+      <p><strong>Update &mdash; FFCA Rs 2.86/unit + QTA Rs 1.1948/unit approved for December 2026&ndash;February 2027.</strong> NEPRA did not approve the original flat Rs 3.04 proposal at its 2 December hearing, but on 8 December 2026 it notified a forward fuel charge adjustment (FFCA) of Rs 2.86 per unit (S.R.O. 2353(I)/2026), charged as a separate line on December, January and February bills on each billing month&rsquo;s units, replacing the monthly fuel adjustment for those three months. A quarterly tariff adjustment (QTA) of Rs 1.1948 per unit (SRO 2356(I)/2026, dated 9 December 2026) applies over the same period &mdash; lifeline, EV-charging and prepaid consumers are exempt from the FFCA, and lifeline, prepaid and incremental-package consumers are exempt from the QTA. Together they add about Rs 4.06 per unit before GST. <strong>The calculator now defaults to FFCA Rs 2.86 and QTA Rs 1.1948</strong> (both are automatically left out for lifeline); both fields stay editable if your bill shows different figures. The base tariff (S.R.O. 279(I)/2026) is unchanged.</p>
     </div>
 
     <form class="calc-form" id="calc-form">
@@ -198,7 +198,7 @@
         <input type="number" id="load" min="0" max="100" step="0.5" value="1">
       </div>
       <div class="field">
-        <label for="fpa">Fuel charge adjustment — FFCA (Rs per unit) <span class="hint">— default Rs 2.86 for Dec 2026–Feb 2027 bills (replaces the monthly FCA); edit for other months</span></label>
+        <label for="fpa">Fuel charge adjustment — FFCA (Rs per unit) <span class="hint">— default Rs 2.86 for Dec 2026–Feb 2027 bills (replaces the monthly FCA); not charged to lifeline consumers; edit for other months</span></label>
         <input type="number" id="fpa" min="-10" max="10" step="0.0001" value="2.86">
       </div>
       <div class="field">
@@ -226,7 +226,7 @@
     <ol>
       <li><strong>Energy charge</strong> — your units × the rate for your slab.</li>
       <li><strong>Fixed charge</strong> — a monthly charge per kW of your sanctioned load (the load printed on your bill).</li>
-      <li><strong>FFCA (forward fuel charge adjustment)</strong> — normally the fuel adjustment (FPA/FCA) changes every month with fuel costs; for December 2026–February 2027 bills NEPRA has fixed it at Rs 2.86 per unit instead.</li>
+      <li><strong>FFCA (forward fuel charge adjustment)</strong> — normally the fuel adjustment (FPA/FCA) changes every month with fuel costs; for December 2026–February 2027 bills NEPRA has fixed it at Rs 2.86 per unit instead, with lifeline consumers exempt.</li>
       <li><strong>QTA (quarterly tariff adjustment)</strong> — a per-unit adjustment that changes every quarter; Rs 1.1948 per unit for December 2026–February 2027, with lifeline consumers exempt.</li>
       <li><strong>FC surcharge (financing cost surcharge)</strong> — Rs 3.23 per unit (Rs 1.43 for protected consumers; lifeline consumers are exempt).</li>
     </ol>
@@ -237,7 +237,7 @@
     </div>
 
     <h2>Worked examples (current rates)</h2>
-    <p>These examples use a 1 kW sanctioned load with the December 2026–February 2027 adjustments: FFCA Rs 2.86 and QTA Rs 1.1948 (QTA not charged on the lifeline example). They were calculated with the same formula as the calculator above.</p>
+    <p>These examples use a 1 kW sanctioned load with the December 2026–February 2027 adjustments: FFCA Rs 2.86 and QTA Rs 1.1948 (neither is charged on the lifeline example). They were calculated with the same formula as the calculator above.</p>
     <div class="table-wrap">
       <table>
         <thead>
@@ -247,7 +247,7 @@
           <tr><td><strong>100 units — Protected</strong><br>100 × Rs 10.54</td><td class="num">1,054.00</td><td class="num">200.00</td><td class="num">548.48</td><td class="num">324.45</td><td class="num"><strong>2,126.93</strong></td><td class="num">21.27</td></tr>
           <tr><td><strong>350 units — Unprotected</strong><br>350 × Rs 36.46</td><td class="num">12,761.00</td><td class="num">475.00</td><td class="num">2,549.68</td><td class="num">2,841.42</td><td class="num"><strong>18,627.10</strong></td><td class="num">53.22</td></tr>
           <tr><td><strong>800 units — Unprotected</strong><br>800 × Rs 47.20</td><td class="num">37,760.00</td><td class="num">675.00</td><td class="num">5,827.84</td><td class="num">7,967.31</td><td class="num"><strong>52,230.15</strong></td><td class="num">65.29</td></tr>
-          <tr><td><strong>45 units — Lifeline</strong><br>45 × Rs 3.95</td><td class="num">177.75</td><td class="num">0.00</td><td class="num">128.70</td><td class="num">55.16</td><td class="num"><strong>361.61</strong></td><td class="num">8.04</td></tr>
+          <tr><td><strong>45 units — Lifeline</strong><br>45 × Rs 3.95</td><td class="num">177.75</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">31.99</td><td class="num"><strong>209.74</strong></td><td class="num">4.66</td></tr>
         </tbody>
       </table>
     </div>
@@ -292,7 +292,7 @@
     <h2>Frequently asked questions</h2>
     <div class="faq">
       <h3>How is a FESCO bill calculated?</h3>
-      <p>Energy charge (units × slab rate) + fixed charge (per kW of sanctioned load) + fuel adjustment (FFCA Rs 2.86/unit on December 2026–February 2027 bills) + QTA (Rs 1.1948/unit for the same months, lifeline exempt) + financing cost surcharge, then 18% GST on the subtotal. Unprotected consumers pay one slab rate on all units.</p>
+      <p>Energy charge (units × slab rate) + fixed charge (per kW of sanctioned load) + fuel adjustment (FFCA Rs 2.86/unit on December 2026–February 2027 bills, lifeline exempt) + QTA (Rs 1.1948/unit for the same months, lifeline exempt) + financing cost surcharge, then 18% GST on the subtotal. Unprotected consumers pay one slab rate on all units.</p>
       <h3>What is the FESCO unit rate?</h3>
       <p>Lifeline Rs 3.95 (1–50) and Rs 7.74 (51–100); protected Rs 10.54 (1–100) and Rs 13.01 (101–200); unprotected Rs 22.44 to Rs 47.20 depending on slab; TOU peak Rs 46.85, off-peak Rs 34.53.</p>
       <h3>Why is my FESCO bill higher than the calculator shows?</h3>
@@ -300,7 +300,7 @@
       <h3>Can I check FESCO bill by CNIC?</h3>
       <p>No. FESCO bills cannot be checked by CNIC number, name, address or meter number. The official PITC portal only accepts a 14-digit Reference Number or a 10-digit Customer ID. Use the <a href="../">bill checker on our homepage</a> to validate your number, then check it on the official portal.</p>
       <h3>What is FFCA / FPA on a FESCO bill?</h3>
-      <p>FPA/FCA is the fuel adjustment — normally a per-unit charge that changes every month with fuel costs (for example, +Rs 1.1086 per unit for August 2026 consumption). For December 2026, January 2027 and February 2027 bills, NEPRA has replaced it with a fixed forward fuel charge adjustment (FFCA) of Rs 2.86 per unit, plus a QTA of Rs 1.1948 per unit (lifeline exempt). The calculator defaults to those rates; both fields stay editable.</p>
+      <p>FPA/FCA is the fuel adjustment — normally a per-unit charge that changes every month with fuel costs (for example, +Rs 1.1086 per unit for August 2026 consumption). For December 2026, January 2027 and February 2027 bills, NEPRA has replaced it with a fixed forward fuel charge adjustment (FFCA) of Rs 2.86 per unit, plus a QTA of Rs 1.1948 per unit (lifeline consumers are exempt from both). The calculator defaults to those rates; both fields stay editable.</p>
       <h3>Is this calculator the same as my official bill?</h3>
       <p>No — it is an estimate using the notified tariff. Your official bill is issued by FESCO through the PITC portal and may differ because of your exact sanctioned load, the FFCA/FPA and QTA of your billing month, arrears or adjustments. Always confirm the final amount on your official bill before paying.</p>
     </div>
