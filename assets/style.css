@@ -345,7 +345,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 .card-icon{display:inline-flex;width:42px;height:42px;border-radius:8px;background:var(--green-light);align-items:center;justify-content:center;margin-bottom:10px}
 .card-icon svg{width:24px;height:24px;stroke:var(--green)}
 
-/* ---------- mobile sticky bar (homepage only) ---------- */
+/* ---------- mobile sticky bar (all pages) ---------- */
 .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;background:#fff;border-top:2px solid var(--green);box-shadow:0 -4px 16px rgba(15,59,46,.15);padding:8px 10px calc(8px + env(safe-area-inset-bottom));gap:10px}
 .mobile-bar a{flex:1;text-align:center;text-decoration:none;font-weight:800;font-size:14px;padding:11px 4px;border-radius:6px}
 .mobile-bar a:first-child{background:var(--green);color:#fff}
@@ -371,7 +371,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:4px}
 /* Sticky header must not cover anchored sections. */
 #checker,h2[id],section[id]{scroll-margin-top:96px}
-/* Mobile bar padding only where the bar exists (homepage), not every page. */
+/* Mobile bar padding only where the bar exists. */
 @media (max-width:639px){body{padding-bottom:0}body.has-mobile-bar{padding-bottom:64px}}
 /* Bigger tap targets: nav links and FAQ summaries. */
 .main-nav a{padding:10px 10px}
