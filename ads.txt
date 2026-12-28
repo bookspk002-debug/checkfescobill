@@ -1,3 +1,4 @@
+google.com, pub-7547983929412819, DIRECT, f08c47fec0942fa0
 # ads.txt — FESCO Bill Online
 # ---------------------------------------------------------------
 # This file is a PLACEHOLDER. After Google AdSense approves this site,
